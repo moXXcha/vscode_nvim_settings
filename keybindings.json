@@ -1,0 +1,108 @@
+[
+	// === ファイルツリー (Explorer) でVim風キーボード操作 ===
+	// j/k で上下移動
+	{
+		"key": "j",
+		"command": "list.focusDown",
+		"when": "listFocus && !inputFocus"
+	},
+	{
+		"key": "k",
+		"command": "list.focusUp",
+		"when": "listFocus && !inputFocus"
+	},
+	// l でフォルダを開く / ファイルを開く
+	{
+		"key": "l",
+		"command": "list.select",
+		"when": "listFocus && !inputFocus"
+	},
+	// h で親フォルダに戻る（折りたたむ）
+	{
+		"key": "h",
+		"command": "list.collapse",
+		"when": "listFocus && !inputFocus"
+	},
+	// Enter でリネーム
+	{
+		"key": "enter",
+		"command": "renameFile",
+		"when": "filesExplorerFocus && !inputFocus"
+	},
+	// a で新規ファイル作成
+	{
+		"key": "a",
+		"command": "explorer.newFile",
+		"when": "filesExplorerFocus && !inputFocus"
+	},
+	// shift+a で新規フォルダ作成
+	{
+		"key": "shift+a",
+		"command": "explorer.newFolder",
+		"when": "filesExplorerFocus && !inputFocus"
+	},
+	// d でファイル削除
+	{
+		"key": "d",
+		"command": "deleteFile",
+		"when": "filesExplorerFocus && !inputFocus"
+	},
+	// r でリネーム
+	{
+		"key": "r",
+		"command": "renameFile",
+		"when": "filesExplorerFocus && !inputFocus"
+	},
+	// x でカット
+	{
+		"key": "x",
+		"command": "filesExplorer.cut",
+		"when": "filesExplorerFocus && !inputFocus"
+	},
+	// y でコピー
+	{
+		"key": "y",
+		"command": "filesExplorer.copy",
+		"when": "filesExplorerFocus && !inputFocus"
+	},
+	// p でペースト
+	{
+		"key": "p",
+		"command": "filesExplorer.paste",
+		"when": "filesExplorerFocus && !inputFocus"
+	},
+	// / で検索（ツリー内フィルタ）
+	{
+		"key": "/",
+		"command": "list.find",
+		"when": "listFocus && !inputFocus"
+	},
+
+	// === ターミナル ===
+	// Ctrl+t でターミナルからエディタに戻る
+	{
+		"key": "ctrl+t",
+		"command": "workbench.action.focusActiveEditorGroup",
+		"when": "terminalFocus"
+	},
+	// Escape でもターミナルからエディタに戻る
+	{
+		"key": "escape",
+		"command": "workbench.action.focusActiveEditorGroup",
+		"when": "terminalFocus && !terminalFindFocused"
+	},
+
+	// === Ctrl+J でターミナルの開閉 ===
+	{
+		"key": "ctrl+j",
+		"command": "workbench.action.togglePanel"
+	},
+
+	// === エクスプローラーからEscapeでエディタに戻る ===
+	{
+		"key": "escape",
+		"command": "workbench.action.focusActiveEditorGroup",
+		"when": "filesExplorerFocus && !inputFocus"
+	},
+
+]

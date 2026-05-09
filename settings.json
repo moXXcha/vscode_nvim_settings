@@ -1,0 +1,135 @@
+{
+	// === エディタ基本設定 (Neovim options/init.lua より) ===
+	"editor.tabSize": 2,
+	"editor.insertSpaces": false,
+	"editor.detectIndentation": false,
+	"editor.lineNumbers": "relative",
+
+	// === テーマ (Catppuccin) ===
+	"workbench.colorTheme": "Catppuccin Mocha",
+
+	
+  "editor.defaultFormatter": "biomejs.biome",
+  "editor.formatOnSave": true,
+
+  "editor.codeActionsOnSave": {
+		"source.organizeImports.biome": "explicit",
+		"source.fixAll.biome": "explicit"
+	},
+  
+	// === Vim拡張設定 (VSCodeVim) ===
+	"vim.leader": "<space>",
+	"vim.useSystemClipboard": true,
+
+	// jj で Escに戻る
+	"vim.insertModeKeyBindings": [
+		{
+			"before": ["j", "j"],
+			"after": ["<Esc>"]
+		}
+	],
+
+	// ノーマルモードのキーマッピング
+	"vim.normalModeKeyBindingsNonRecursive": [
+		// H で行頭、L で行末
+		{ "before": ["H"], "after": ["0"] },
+		{ "before": ["L"], "after": ["$"] },
+
+		// ファイル検索 (Ctrl+o → Telescope find_files相当)
+		{ "before": ["<C-o>"], "commands": ["workbench.action.quickOpen"] },
+
+		// ファイル内検索 (Ctrl+f → Telescope current_buffer_fuzzy_find相当)
+		{ "before": ["<C-f>"], "commands": ["actions.find"] },
+
+		// ファイルツリー切り替え (t → NvimTree相当)
+		{ "before": ["t"], "commands": ["workbench.action.toggleSidebarVisibility"] },
+
+		// ターミナル切り替え (Ctrl+t → ToggleTerm相当)
+		{ "before": ["<C-t>"], "commands": ["workbench.action.terminal.toggleTerminal"] },
+
+		// タブ切り替え (Tab/Shift+Tab → BufferLine相当)
+		{ "before": ["<Tab>"], "commands": ["workbench.action.nextEditor"] },
+		{ "before": ["<S-Tab>"], "commands": ["workbench.action.previousEditor"] },
+
+		// バッファ移動 (Ctrl+l/h)
+		{ "before": ["<C-l>"], "commands": ["workbench.action.nextEditor"] },
+		{ "before": ["<C-h>"], "commands": ["workbench.action.previousEditor"] },
+
+		// タブを閉じる (<leader>x → bdelete相当)
+		{ "before": ["<leader>", "x"], "commands": ["workbench.action.closeActiveEditor"] },
+
+		// バッファを閉じる (<leader>q)
+		{ "before": ["<leader>", "q"], "commands": ["workbench.action.closeActiveEditor"] },
+
+		// バッファ一覧 (<leader>fb → Telescope buffers相当)
+		{ "before": ["<leader>", "f", "b"], "commands": ["workbench.action.showAllEditors"] },
+
+		// ファイル内シンボル検索 (<leader>fs)
+		{ "before": ["<leader>", "f", "s"], "commands": ["workbench.action.gotoSymbol"] },
+
+		// ワークスペースシンボル検索 (<leader>fS)
+		{ "before": ["<leader>", "f", "S"], "commands": ["workbench.action.showAllSymbols"] },
+
+		// ファイルツリーにフォーカス (<leader>e)
+		{ "before": ["<leader>", "e"], "commands": ["workbench.files.action.focusFilesExplorer"] },
+
+		// エラーホバー表示 (<leader>d)
+		{ "before": ["<leader>", "d"], "commands": ["editor.action.showHover"] },
+
+		// 前の診断/次の診断 ([d / ]d)
+		{ "before": ["[", "d"], "commands": ["editor.action.marker.prev"] },
+		{ "before": ["]", "d"], "commands": ["editor.action.marker.next"] },
+
+		// リネーム (<leader>rn)
+		{ "before": ["<leader>", "r", "n"], "commands": ["editor.action.rename"] },
+
+		// コードアクション (<leader>ca)
+		{ "before": ["<leader>", "c", "a"], "commands": ["editor.action.quickFix"] },
+
+		// アウトライン (<leader>o)
+		{ "before": ["<leader>", "o"], "commands": ["workbench.action.gotoSymbol"] },
+
+		// LazyGit相当 (<leader>gg → Source Control)
+		{ "before": ["<leader>", "g", "g"], "commands": ["workbench.view.scm"] },
+
+		// === LSP操作 (Lspsaga相当) ===
+		// 定義に飛ぶ (gd → Lspsaga goto_definition)
+		{ "before": ["g", "d"], "commands": ["editor.action.revealDefinition"] },
+
+		// 定義をピーク表示 (gD → Lspsaga peek_definition)
+		{ "before": ["g", "D"], "commands": ["editor.action.peekDefinition"] },
+
+		// ホバードキュメント (K → Lspsaga hover_doc)
+		{ "before": ["K"], "commands": ["editor.action.showHover"] },
+
+		// 実装に飛ぶ (gi → vim.lsp.buf.implementation)
+		{ "before": ["g", "i"], "commands": ["editor.action.goToImplementation"] },
+
+		// 参照を検索 (gr → Lspsaga finder)
+		{ "before": ["g", "r"], "commands": ["editor.action.goToReferences"] },
+
+		// 型定義に飛ぶ (gy → おまけ)
+		{ "before": ["g", "y"], "commands": ["editor.action.goToTypeDefinition"] },
+
+		// ウィンドウ間移動 (Alt+h/j/k/l)
+		{ "before": ["<A-h>"], "commands": ["workbench.action.focusLeftGroup"] },
+		{ "before": ["<A-l>"], "commands": ["workbench.action.focusRightGroup"] },
+		{ "before": ["<A-j>"], "commands": ["workbench.action.focusBelowGroup"] },
+		{ "before": ["<A-k>"], "commands": ["workbench.action.focusAboveGroup"] }
+	],
+
+	// ビジュアルモードのキーマッピング
+	"vim.visualModeKeyBindingsNonRecursive": [
+		{ "before": ["H"], "after": ["0"] },
+		{ "before": ["L"], "after": ["$"] },
+		{ "before": ["p"], "after": ["\"", "_", "d", "P"] }
+	],
+	"json.schemaDownload.trustedDomains": {
+		"https://schemastore.azurewebsites.net/": true,
+		"https://raw.githubusercontent.com/": true,
+		"https://www.schemastore.org/": true,
+		"https://json.schemastore.org/": true,
+		"https://json-schema.org/": true,
+		"https://biomejs.dev": true
+	},	
+}
